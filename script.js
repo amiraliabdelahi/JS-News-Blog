@@ -1,4 +1,4 @@
-const apikey = "2f0f9023c1fa4128bde77e6c1da288fa";
+const apikey = process.env.API_KEY;
 const container = document.querySelector(".container");
 const loader = document.querySelector(".loader");
 const searchInput = document.getElementById("search-input");
@@ -32,8 +32,7 @@ searchInput.addEventListener("keyup", async (e) => {
     });
   } else clearButton.style.display = "none";
 });
-searchButton.addEventListener("click", async () => {
-});
+searchButton.addEventListener("click", async () => {});
 
 function displayCards(articles) {
   container.innerHTML = "";
@@ -67,7 +66,7 @@ function displayCards(articles) {
     });
   });
 }
-async function fetchNews(query="a") {
+async function fetchNews(query = "a") {
   try {
     loader.classList.remove("hide");
     const apiUrl = `https://newsapi.org/v2/everything?q=${query}&pageSize=10&apikey=${apikey}`;
